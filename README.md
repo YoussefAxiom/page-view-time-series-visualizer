@@ -39,3 +39,27 @@ The same notebook is also on Google Colab: https://colab.research.google.com/dri
 
 - The tests in the last cell are the ones freeCodeCamp ships with the project, unmodified.
 - The data is the freeCodeCamp boilerplate data set, not personal data.
+
+## The working module and the plots
+
+`time_series_visualizer.py` draws all three figures from the committed data (`fcc-forum-pageviews.csv`, 1,304 days):
+
+```bash
+pip install -r requirements.txt
+python time_series_visualizer.py     # writes line_plot.png, bar_plot.png, box_plot.png
+MPLBACKEND=Agg python -m unittest -v # the official freeCodeCamp test module, 11 tests
+```
+
+Real run: **1,238** days survive the 2.5th to 97.5th percentile filter, which is the number the official test asserts.
+
+![Daily page views](line_plot.png)
+
+![Monthly box plots](box_plot.png)
+
+The line plot was also inspected by eye: the title, both axis labels and the 2016-05 to 2019-12 span are correct, and the two known spikes (early 2017, late 2018) are visible where the data has them.
+
+## Interview question
+
+**The bar plot averages page views per month, the box plot shows the distribution per month. When does the average mislead you here?**
+
+When the distribution is skewed or the month is partial. A month with a few spike days drags its mean up while most days sit far below it, and a month that only has ten days of data averages ten days and looks like a full month. The box plot shows the median, the spread and the spike days for exactly that reason, and the two are drawn side by side so the mean is never read alone.
