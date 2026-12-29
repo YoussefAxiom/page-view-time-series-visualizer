@@ -14,5 +14,5 @@
 | --- | --- | --- |
 | Uploaded | done | this repository |
 | Explained | done | the README explains the percentile filter and when an average misleads |
-| Practiced | done | three figures generated from real data; the filter result matches the official expectation |
-| Mastered | **not claimed** | would need a different time series decomposed into trend and seasonality without the project's recipe |
+| Practiced | **not recorded** | the rule is that this level needs Youssef to have solved an exercise himself; nothing stored here is evidence of that |
+| Mastered | **not recorded** | needs evidence beyond the level above, and the cell stays empty without it |
